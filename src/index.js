@@ -21,18 +21,18 @@ export class Node {
 }
 
 export const linkedList = (() => {
-  let head = null;
+  let _head = null;
   let _size = 0;
 
   const append = (value) => {
-    if (!head) {
+    if (!_head) {
       const node = new Node();
       node.value = value;
-      head = node;
+      _head = node;
       _size++;
       return;
     }
-    let curr = head;
+    let curr = _head;
     while (curr.nextNode) {
       curr = curr.nextNode;
     }
@@ -44,17 +44,17 @@ export const linkedList = (() => {
   };
 
   const prepend = (value) => {
-    if (!head) {
-      head = new Node();
-      head.value = value;
+    if (!_head) {
+      _head = new Node();
+      _head.value = value;
       _size++;
       return;
     }
 
     const node = new Node();
     node.value = value;
-    node.nextNode = head;
-    head = node;
+    node.nextNode = _head;
+    _head = node;
     _size++;
   };
 
@@ -63,10 +63,10 @@ export const linkedList = (() => {
   };
 
   const toString = () => {
-    if (!head) {
+    if (!_head) {
       console.log("empty");
     }
-    let curr = head;
+    let curr = _head;
     for (let i = 0; i < size(); i++) {
       console.log(`( ${curr.value} ) -> `);
       curr = curr.nextNode;
