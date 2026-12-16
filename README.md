@@ -1,1 +1,1 @@
-Linked list using javascript classes
+Linked list using javascript classes and factories
