@@ -20,4 +20,20 @@ class Node {
   }
 }
 
-const linkedList = (() => {})();
+const linkedList = (() => {
+  let head = null;
+  let _size = 0;
+
+  const append = (value) => {
+    if (!head) {
+      const node = new Node();
+      node.value = value;
+      head = node;
+      size++;
+    }
+  };
+
+  const size = () => {
+    return _size;
+  };
+})();
