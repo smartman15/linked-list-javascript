@@ -30,7 +30,17 @@ export const linkedList = (() => {
       node.value = value;
       head = node;
       _size++;
+      return;
     }
+    let curr = head;
+    while (curr.nextNode) {
+      curr = curr.nextNode;
+    }
+    const newNode = new Node();
+    newNode.value = value;
+    _size++;
+
+    curr.nextNode = newNode;
   };
 
   const size = () => {
@@ -51,4 +61,5 @@ export const linkedList = (() => {
   return { append, size, toString };
 })();
 linkedList.append("bruh");
+linkedList.append("spiderman");
 linkedList.toString();
