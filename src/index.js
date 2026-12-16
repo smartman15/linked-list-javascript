@@ -42,7 +42,7 @@ export const linkedList = (() => {
       console.log("empty");
     }
     let curr = head;
-    for (let i = 0; i < size; i++) {
+    for (let i = 0; i < size(); i++) {
       console.log(curr.value);
       curr = curr.nextNode;
     }
@@ -50,3 +50,5 @@ export const linkedList = (() => {
 
   return { append, size, toString };
 })();
+linkedList.append("bruh");
+linkedList.toString();
