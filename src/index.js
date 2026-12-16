@@ -10,6 +10,14 @@ class Node {
   set value(x) {
     this._value = x;
   }
+
+  get nextNode() {
+    return this._nextNode;
+  }
+
+  set nextNode(x) {
+    this._nextNode = x;
+  }
 }
 
 const linkedList = (() => {})();
