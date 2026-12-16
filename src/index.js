@@ -55,6 +55,7 @@ export const linkedList = (() => {
     node.value = value;
     node.nextNode = head;
     head = node;
+    _size++;
   };
 
   const size = () => {
@@ -72,9 +73,10 @@ export const linkedList = (() => {
     }
   };
 
-  return { append, size, toString };
+  return { append, size, toString, prepend };
 })();
 linkedList.append("bruh");
 linkedList.append("spiderman");
+linkedList.prepend("first");
 console.log(linkedList.size());
 linkedList.toString();
