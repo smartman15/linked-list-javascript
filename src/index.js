@@ -43,6 +43,20 @@ export const linkedList = (() => {
     curr.nextNode = newNode;
   };
 
+  const prepend = (value) => {
+    if (!head) {
+      head = new Node();
+      head.value = value;
+      _size++;
+      return;
+    }
+
+    const node = new Node();
+    node.value = value;
+    node.nextNode = head;
+    head = node;
+  };
+
   const size = () => {
     return _size;
   };
@@ -53,7 +67,7 @@ export const linkedList = (() => {
     }
     let curr = head;
     for (let i = 0; i < size(); i++) {
-      console.log(curr.value);
+      console.log(`( ${curr.value} ) -> `);
       curr = curr.nextNode;
     }
   };
@@ -62,4 +76,5 @@ export const linkedList = (() => {
 })();
 linkedList.append("bruh");
 linkedList.append("spiderman");
+console.log(linkedList.size());
 linkedList.toString();
