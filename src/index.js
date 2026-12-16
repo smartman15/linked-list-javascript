@@ -1,4 +1,4 @@
-class Node {
+export class Node {
   constructor() {
     this._value = null;
     this._nextNode = null;
@@ -20,7 +20,7 @@ class Node {
   }
 }
 
-const linkedList = (() => {
+export const linkedList = (() => {
   let head = null;
   let _size = 0;
 
@@ -29,11 +29,24 @@ const linkedList = (() => {
       const node = new Node();
       node.value = value;
       head = node;
-      size++;
+      _size++;
     }
   };
 
   const size = () => {
     return _size;
   };
+
+  const toString = () => {
+    if (!head) {
+      console.log("empty");
+    }
+    let curr = head;
+    for (let i = 0; i < size; i++) {
+      console.log(curr.value);
+      curr = curr.nextNode;
+    }
+  };
+
+  return { append, size, toString };
 })();
