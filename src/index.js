@@ -62,6 +62,10 @@ export const linkedList = (() => {
     return _size;
   };
 
+  const head = () => {
+    return _head;
+  };
+
   const toString = () => {
     if (!_head) {
       console.log("empty");
