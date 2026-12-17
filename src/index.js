@@ -107,7 +107,7 @@ export const linkedList = (() => {
     return removedHead.value;
   };
 
-  return { append, size, toString, prepend, tail, at, pop };
+  return { append, size, toString, prepend, head, tail, at, pop };
 })();
 linkedList.append("bruh");
 linkedList.append("spiderman");
