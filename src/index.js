@@ -107,7 +107,18 @@ export const linkedList = (() => {
     return removedHead.value;
   };
 
-  return { append, size, toString, prepend, head, tail, at, pop };
+  const contains = (value) => {
+    let curr = head();
+    while (curr.value != value) {
+      if (!curr.nextNode) {
+        return false;
+      }
+      curr = curr.nextNode;
+    }
+    return true;
+  };
+
+  return { append, size, toString, prepend, head, tail, at, pop, contains };
 })();
 linkedList.append("bruh");
 linkedList.append("spiderman");
@@ -117,3 +128,5 @@ linkedList.toString();
 console.log(linkedList.tail());
 console.log(linkedList.at(2));
 console.log(linkedList.pop());
+console.log(linkedList.contains("roland")); // returns false
+console.log(linkedList.contains("spiderman")); // returns true
