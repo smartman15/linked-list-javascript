@@ -97,7 +97,17 @@ export const linkedList = (() => {
     return curr.value;
   };
 
-  return { append, size, toString, prepend, tail, at };
+  const pop = () => {
+    if (!head()) {
+      return undefined;
+    }
+
+    let removedHead = head();
+    _head = _head.nextNode;
+    return removedHead.value;
+  };
+
+  return { append, size, toString, prepend, tail, at, pop };
 })();
 linkedList.append("bruh");
 linkedList.append("spiderman");
@@ -106,3 +116,4 @@ linkedList.prepend("first");
 linkedList.toString();
 console.log(linkedList.tail());
 console.log(linkedList.at(2));
+console.log(linkedList.pop());
