@@ -85,11 +85,24 @@ export const linkedList = (() => {
     }
   };
 
-  return { append, size, toString, prepend, tail };
+  const at = (index) => {
+    let curr = head();
+    for (let i = 0; i < index; i++) {
+      if (curr.nextNode) {
+        curr = curr.nextNode;
+      } else {
+        return undefined;
+      }
+    }
+    return curr.value;
+  };
+
+  return { append, size, toString, prepend, tail, at };
 })();
 linkedList.append("bruh");
 linkedList.append("spiderman");
 linkedList.prepend("first");
-console.log(linkedList.size());
+// console.log(linkedList.size());
 linkedList.toString();
 console.log(linkedList.tail());
+console.log(linkedList.at(2));
