@@ -66,6 +66,14 @@ export const linkedList = (() => {
     return _head;
   };
 
+  const tail = () => {
+    let curr = head();
+    while (curr.nextNode) {
+      curr = curr.nextNode;
+    }
+    return curr.value;
+  };
+
   const toString = () => {
     if (!_head) {
       console.log("empty");
@@ -77,10 +85,11 @@ export const linkedList = (() => {
     }
   };
 
-  return { append, size, toString, prepend };
+  return { append, size, toString, prepend, tail };
 })();
 linkedList.append("bruh");
 linkedList.append("spiderman");
 linkedList.prepend("first");
 console.log(linkedList.size());
 linkedList.toString();
+console.log(linkedList.tail());
