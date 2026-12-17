@@ -118,7 +118,31 @@ export const linkedList = (() => {
     return true;
   };
 
-  return { append, size, toString, prepend, head, tail, at, pop, contains };
+  const findIndex = (value) => {
+    let index = 0;
+    let curr = head();
+    while (curr.value != value) {
+      if (!curr.nextNode) {
+        return -1;
+      }
+      curr = curr.nextNode;
+      index++;
+    }
+    return index;
+  };
+
+  return {
+    append,
+    size,
+    toString,
+    prepend,
+    head,
+    tail,
+    at,
+    pop,
+    contains,
+    findIndex,
+  };
 })();
 linkedList.append("bruh");
 linkedList.append("spiderman");
@@ -130,3 +154,5 @@ console.log(linkedList.at(2));
 console.log(linkedList.pop());
 console.log(linkedList.contains("roland")); // returns false
 console.log(linkedList.contains("spiderman")); // returns true
+console.log(linkedList.findIndex("bruh")); // returns index of bruh
+console.log(linkedList.contains("banana")); // returns -1 (because banana doesnt exist in the list)
